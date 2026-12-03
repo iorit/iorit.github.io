@@ -1,7 +1,8 @@
-﻿---
+---
 title: "KaTeX 大全"
 date: 2026-12-03T23:09:59+08:00
 draft: false
+katex: true
 ---
 
 转载自[@离散小波变换°](https://www.luogu.com.cn/user/68344)
@@ -264,12 +265,12 @@ $$
 但是这样非常麻烦，所以我们可以用宏定义简化一下。
 
 $$
-\def{\HelloWorld}{\color{red}{\text{Hello world!!}}\\}
+\def\HelloWorld{\color{red}{\text{Hello world!!}}\\}
 \HelloWorld\HelloWorld\HelloWorld
 $$
 ```LaTeX
 $$
-\def{\HelloWorld}{\color{red}{\text{Hello world!!}}\\}
+\def\HelloWorld{\color{red}{\text{Hello world!!}}\\}
 \HelloWorld\HelloWorld\HelloWorld
 $$
 ```
@@ -543,7 +544,7 @@ $[19]:$ `\verb`以两个感叹号作为括号，里面可以填充任意文字�
 |$\%$ `\%` | $\cdots$ `\cdots` | $\LaTeX$ `\LaTeX` |
 |$\#$ `\#` | $\ddots$ `\ddots` | $\TeX$ `\TeX` |
 |$\&$ `\&` | $\ldots$ `\ldots` | $\nabla$ `\nabla` |
-|$\__$ `\_` | $\vdots$ `\vdots` | $\infty$ `\infty` |
+|$\_$ `\_` | $\vdots$ `\vdots` | $\infty$ `\infty` |
 |$\text{\textunderscore}$ `\text{\textunderscore}` | $\dotsb$ `\dotsb` | $\infin$ `\infin` |
 |$\text{--}$ `\text{--}` | $\dotsc$ `\dotsc` | $\checkmark$ `\checkmark` |
 |$\text{\textendash}$ `\text{\textendash}` | $\dotsi$ `\dotsi` | $\dag$ `\dag` |

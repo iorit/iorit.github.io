@@ -1,0 +1,32 @@
+/* ============================================================
+   正文表格：宽表在表格内部横向滚动，不撑破正文
+   - KaTeX 渲染后个别公式表（如「符号和标点」）内容宽于正文列
+   - 主题 reset.css 里 table 本身就是 display:block + overflow-x:auto，
+     这里显式写死，主题升级后也不会退化成撑破布局
+   - 滚动条保持细窄，和 code-blocks.css 的风格一致
+   ============================================================ */
+
+.post-content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.post-content table::-webkit-scrollbar {
+    height: 8px;
+}
+
+.post-content table::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.post-content table::-webkit-scrollbar-thumb {
+    background: rgba(140, 150, 175, 0.35);
+    border-radius: 4px;
+}
+
+.post-content table::-webkit-scrollbar-thumb:hover {
+    background: rgba(140, 150, 175, 0.6);
+}

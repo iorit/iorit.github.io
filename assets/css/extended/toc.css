@@ -78,6 +78,36 @@
         padding: 4px 0 4px var(--toc-pad);
         border-inline-start: 1px solid var(--border);
         list-style: none;
+        /* 长目录（50+ 条）在列表内部滚动，整条侧栏不再顶出视口；
+           内容不足一屏时 auto 不会生成空滚动区 */
+        max-height: calc(100vh - 160px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(140, 150, 175, 0.35) transparent;
+    }
+
+    /* 滚动条只出现在列表右缘、轨道线之内，细到不抢视线 */
+    .toc-sidebar .toc-sidebar__list::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /* 去掉上下箭头按钮，只留一条细轨道 */
+    .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-button {
+        display: none;
+    }
+
+    .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-thumb {
+        background: rgba(140, 150, 175, 0.35);
+        border-radius: 2px;
+    }
+
+    .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-thumb:hover {
+        background: rgba(140, 150, 175, 0.6);
     }
 
     .toc-sidebar .toc-sidebar__item {
@@ -165,6 +195,15 @@
 
     :root[data-theme="dark"] .toc-sidebar .toc-sidebar__list {
         border-inline-start-color: rgba(255, 255, 255, 0.22);
+        scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    :root[data-theme="dark"] .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    :root[data-theme="dark"] .toc-sidebar .toc-sidebar__list::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.35);
     }
 
     :root[data-theme="dark"] .toc-sidebar .toc-sidebar__title {

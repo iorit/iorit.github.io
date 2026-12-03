@@ -1,3 +1,32 @@
+{{- /* 数学公式渲染器：按页面切换
+    - 页面 front matter 写 `katex: true` → 只加载 KaTeX（0.16.x，CDN 锁版本）
+    - 其他页面维持原来的 MathJax 3
+    KaTeX 专有指令（\utilde、\overgroup、\undergroup 等）MathJax 不支持，
+    「KaTeX 大全」那篇必须走 KaTeX；其余文章不受影响。 */ -}}
+{{- if .Param "katex" -}}
+<link rel="stylesheet" href="https://registry.npmmirror.com/katex/0.16.22/files/dist/katex.min.css">
+<script defer src="https://registry.npmmirror.com/katex/0.16.22/files/dist/katex.min.js"></script>
+<script defer src="https://registry.npmmirror.com/katex/0.16.22/files/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    var root = document.querySelector(".post-content") || document.body;
+    // ignoredTags 就是 auto-render 的默认列表，这里显式写出来：
+    // 文章里大量 `\utilde` 这种代码片段必须原样显示，不能被当公式。
+    renderMathInElement(root, {
+        delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
+        throwOnError: false,
+        strict: "ignore"
+    });
+});
+</script>
+{{- else -}}
 <script>
 window.MathJax = {
     tex: {
@@ -8,3 +37,4 @@ window.MathJax = {
 };
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{{- end -}}
